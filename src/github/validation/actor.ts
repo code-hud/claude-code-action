@@ -40,6 +40,6 @@ export async function checkAllowedActor(
   // If not a human and not in the allowed bot list, reject
   throw new Error(
     `Workflow initiated by unauthorized actor: ${actor} (type: ${actorType}). ` +
-    `Only human users and whitelisted bots are allowed.${allowedBotNames.length > 0 ? ` Allowed bots: ${allowedBotNames.join(', ')}` : ''}`,
+      `Only human users and whitelisted bots are allowed.${allowedBotNames.length > 0 ? ` Allowed bots: ${allowedBotNames.join(", ")}` : ""}`,
   );
 }
