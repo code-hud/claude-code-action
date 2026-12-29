@@ -85,16 +85,26 @@ describe("checkAllowedActor", () => {
 
   it("should allow bots in the whitelist", async () => {
     const octokit = createMockOctokit("Bot", "dependabot[bot]");
-    const context = createContext("dependabot[bot]", ["dependabot[bot]", "renovate[bot]"]);
+    const context = createContext("dependabot[bot]", [
+      "dependabot[bot]",
+      "renovate[bot]",
+    ]);
 
     await expect(checkAllowedActor(octokit, context)).resolves.toBeUndefined();
-    expect(consoleSpy).toHaveBeenCalledWith("Actor: dependabot[bot], type: Bot");
-    expect(consoleSpy).toHaveBeenCalledWith("Verified allowed bot actor: dependabot[bot]");
+    expect(consoleSpy).toHaveBeenCalledWith(
+      "Actor: dependabot[bot], type: Bot",
+    );
+    expect(consoleSpy).toHaveBeenCalledWith(
+      "Verified allowed bot actor: dependabot[bot]",
+    );
   });
 
   it("should reject bots not in the specific whitelist", async () => {
     const octokit = createMockOctokit("Bot", "malicious-bot");
-    const context = createContext("malicious-bot", ["dependabot[bot]", "renovate[bot]"]);
+    const context = createContext("malicious-bot", [
+      "dependabot[bot]",
+      "renovate[bot]",
+    ]);
 
     await expect(checkAllowedActor(octokit, context)).rejects.toThrow(
       "Workflow initiated by unauthorized actor: malicious-bot (type: Bot). Only human users and whitelisted bots are allowed. Allowed bots: dependabot[bot], renovate[bot]",
@@ -102,14 +112,20 @@ describe("checkAllowedActor", () => {
   });
 
   it("should handle multiple allowed bots", async () => {
-    const allowedBots = ["dependabot[bot]", "renovate[bot]", "github-actions[bot]"];
-    
+    const allowedBots = [
+      "dependabot[bot]",
+      "renovate[bot]",
+      "github-actions[bot]",
+    ];
+
     // Test each allowed bot
     for (const botName of allowedBots) {
       const octokit = createMockOctokit("Bot", botName);
       const context = createContext(botName, allowedBots);
 
-      await expect(checkAllowedActor(octokit, context)).resolves.toBeUndefined();
+      await expect(
+        checkAllowedActor(octokit, context),
+      ).resolves.toBeUndefined();
     }
   });
 
@@ -142,7 +158,9 @@ describe("checkAllowedActor", () => {
     } as any;
     const context = createContext("test-user");
 
-    await expect(checkAllowedActor(octokit, context)).rejects.toThrow("API error");
+    await expect(checkAllowedActor(octokit, context)).rejects.toThrow(
+      "API error",
+    );
   });
 
   it("should call GitHub API with correct username", async () => {
@@ -170,4 +188,4 @@ describe("checkAllowedActor", () => {
       "Workflow initiated by unauthorized actor: my-org (type: Organization). Only human users and whitelisted bots are allowed. Allowed bots: my-org",
     );
   });
-}); 
+});

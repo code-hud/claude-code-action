@@ -28,7 +28,9 @@ const defaultRepository = {
 };
 
 export const createMockContext = (
-  overrides: Partial<ParsedGitHubContext> = {},
+  overrides: Partial<Omit<ParsedGitHubContext, "inputs">> & {
+    inputs?: Partial<ParsedGitHubContext["inputs"]>;
+  } = {},
 ): ParsedGitHubContext => {
   const baseContext: ParsedGitHubContext = {
     runId: "1234567890",
@@ -42,11 +44,11 @@ export const createMockContext = (
     inputs: defaultInputs,
   };
 
-  if (overrides.inputs) {
-    overrides.inputs = { ...defaultInputs, ...overrides.inputs };
-  }
-
-  return { ...baseContext, ...overrides };
+  return {
+    ...baseContext,
+    ...overrides,
+    inputs: { ...defaultInputs, ...overrides.inputs },
+  };
 };
 
 export const mockIssueOpenedContext: ParsedGitHubContext = {

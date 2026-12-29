@@ -26,8 +26,9 @@ By default, bots and GitHub Apps cannot trigger Claude for security reasons. How
 This is useful for automation scenarios where you want dependency update bots to trigger Claude for code reviews.
 
 **Important:** Use the exact GitHub login names:
+
 - `dependabot[bot]` (includes `[bot]` suffix)
-- `renovate[bot]` (includes `[bot]` suffix)  
+- `renovate[bot]` (includes `[bot]` suffix)
 - `github-actions[bot]` (includes `[bot]` suffix)
 
 You can verify bot usernames by checking their GitHub profiles or PR commit authors.
